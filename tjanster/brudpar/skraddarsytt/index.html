@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skräddarsytt - Brudpar - Kalligrafi</title>
+    <title>Bröllopspaket – Räkna ut ert pris – Kalligrafi Aliisa</title>
+    <meta name="description" content="Välj bröllopspaket och antal gäster och få ett prisexempel direkt. Handskriven kalligrafi för inbjudningar, placeringskort, menyer och skyltar.">
     <link rel="stylesheet" href="/style.css">
 
     <!-- Google tag (gtag.js) -->
@@ -53,55 +54,116 @@
 <section class="content-section">
 
     <div class="intro-text">
-        <h2>Skräddarsytt</h2>
-        <p>Skapa något helt unikt som är perfekt anpassat efter era önskemål och er vision. Välj det paket som passar era behov.</p>
+        <h2>Räkna ut ert pris</h2>
+        <p>Välj det paket som passar er och fyll i antal gäster, så får ni ett prisexempel direkt. Papper, färger och stil bestämmer vi sedan tillsammans – i regel utan extra kostnad.</p>
     </div>
 
-    <div class="packages-grid">
-        <div class="package-card">
-            <h3>Standard</h3>
-            <p>Grundpaketet med de viktigaste delarna för ert bröllop.</p>
-            <ul class="package-features">
-                <li>Inbjudningskort</li>
-                <li>Kuvert</li>
-            </ul>
-            <a href="/kontakt/" class="package-btn">Välj Standard</a>
+    <form class="calc" id="calc" onsubmit="return false;">
+
+        <!-- PAKET: ändra priser här. data-price = grundpris, data-included = antal gäster som ingår, data-extra = pris per ytterligare gäst -->
+        <fieldset class="calc-packages">
+            <legend>1. Välj paket</legend>
+
+            <label class="calc-package">
+                <input type="radio" name="paket" value="lilja" data-name="01 · Lilja" data-price="500" data-included="30" data-extra="10">
+                <span class="calc-package-group">Inbjudningar</span>
+                <span class="calc-package-name">01 · Lilja</span>
+                <span class="calc-package-price">från 500 kr</span>
+                <ul class="calc-package-items">
+                    <li><span>Inbjudningar</span> 30 st</li>
+                    <li><span>Digital ”Save the date”</span></li>
+                    <li><span>Ytterligare gäster</span> 10 kr/st</li>
+                </ul>
+            </label>
+
+            <label class="calc-package">
+                <input type="radio" name="paket" value="anemone" data-name="02 · Anemone" data-price="700" data-included="30" data-extra="15">
+                <span class="calc-package-group">Inbjudningar</span>
+                <span class="calc-package-name">02 · Anemone</span>
+                <span class="calc-package-price">från 700 kr</span>
+                <ul class="calc-package-items">
+                    <li><span>Inbjudningar</span> 30 st</li>
+                    <li><span>Kuvert med adress</span> 30 st</li>
+                    <li><span>Digital ”Save the date”</span></li>
+                    <li><span>Ytterligare gäster</span> 15 kr/st</li>
+                </ul>
+            </label>
+
+            <label class="calc-package">
+                <input type="radio" name="paket" value="calla" data-name="03 · Calla" data-price="300" data-included="50" data-extra="10">
+                <span class="calc-package-group">Dukning &amp; detaljer</span>
+                <span class="calc-package-name">03 · Calla</span>
+                <span class="calc-package-price">från 300 kr</span>
+                <ul class="calc-package-items">
+                    <li><span>Placeringskort</span> 50 st</li>
+                    <li><span>Menyer/program</span> 50 st</li>
+                    <li><span>Ytterligare gäster</span> 10 kr/st</li>
+                </ul>
+            </label>
+
+            <label class="calc-package">
+                <input type="radio" name="paket" value="syren" data-name="04 · Syren" data-price="1000" data-included="50" data-extra="12">
+                <span class="calc-package-group">Dukning &amp; detaljer</span>
+                <span class="calc-package-name">04 · Syren</span>
+                <span class="calc-package-price">från 1000 kr</span>
+                <ul class="calc-package-items">
+                    <li><span>Placeringskort</span> 50 st</li>
+                    <li><span>Menyer/program</span> 50 st</li>
+                    <li><span>Välkomstskylt</span> 1 st</li>
+                    <li><span>Bordsplaceringsskylt</span> 1 st</li>
+                    <li><span>Ytterligare gäster</span> 12 kr/st</li>
+                </ul>
+            </label>
+
+            <label class="calc-package">
+                <input type="radio" name="paket" value="rosarium" data-name="05 · Rosarium" data-price="2000" data-included="50" data-extra="20">
+                <span class="calc-package-group">Helhet</span>
+                <span class="calc-package-name">05 · Rosarium</span>
+                <span class="calc-package-price">från 2000 kr</span>
+                <ul class="calc-package-items">
+                    <li><span>Placeringskort</span> 50 st</li>
+                    <li><span>Menyer/program</span> 50 st</li>
+                    <li><span>Välkomstskylt</span> 1 st</li>
+                    <li><span>Bordsplaceringsskylt</span> 1 st</li>
+                    <li><span>Inbjudningar</span> 30 st</li>
+                    <li><span>Kuvert med adress</span> 30 st</li>
+                    <li><span>Ytterligare gäster</span> 20 kr/st</li>
+                </ul>
+            </label>
+        </fieldset>
+
+        <div class="calc-summary">
+            <h3>2. Antal gäster</h3>
+            <div class="calc-guests">
+                <button type="button" class="calc-step" data-step="-1" aria-label="Färre gäster">&minus;</button>
+                <input type="number" id="guests" min="1" max="999" inputmode="numeric" aria-label="Antal gäster">
+                <button type="button" class="calc-step" data-step="1" aria-label="Fler gäster">+</button>
+            </div>
+
+            <h3>3. Ert prisexempel</h3>
+            <dl class="calc-rows">
+                <div>
+                    <dt>Grundpris <span id="row-base-label"></span></dt>
+                    <dd id="row-base"></dd>
+                </div>
+                <div>
+                    <dt>Ytterligare gäster <span id="row-extra-label"></span></dt>
+                    <dd id="row-extra"></dd>
+                </div>
+                <div class="calc-total">
+                    <dt>Totalt</dt>
+                    <dd id="total" aria-live="polite"></dd>
+                </div>
+            </dl>
+            <p class="calc-note">Priset är ett exempel. Slutligt pris får ni när vi har gått igenom era önskemål.</p>
+
+            <a href="/kontakt/" class="calc-btn" id="calc-send">Skicka förfrågan</a>
         </div>
 
-        <div class="package-card featured">
-            <h3>Medium</h3>
-            <p>Utökat paket med fler detaljer för en komplett upplevelse.</p>
-            <ul class="package-features">
-                <li>Inbjudningskort</li>
-                <li>Kuvert</li>
-                <li>Placeringskort</li>
-                <li>Menykort</li>
-            </ul>
-            <a href="/kontakt/" class="package-btn">Välj Medium</a>
-        </div>
+    </form>
 
-        <div class="package-card">
-            <h3>Premium</h3>
-            <p>Det kompletta paketet med allt ni behöver för bröllopet.</p>
-            <ul class="package-features">
-                <li>Inbjudningskort</li>
-                <li>Kuvert</li>
-                <li>Placeringskort</li>
-                <li>Menykort</li>
-                <li>Tackskort</li>
-                <li>Program</li>
-            </ul>
-            <a href="/kontakt/" class="package-btn">Välj Premium</a>
-        </div>
-    </div>
+    <p class="bp-custom">Passar inget paket er till 100 % och vill ni ha en helt skräddarsydd version? <a href="/kontakt/">Kontakta mig</a> så tar vi det därifrån!</p>
 
-</section>
-
-<!-- CTA Section -->
-<section class="cta-section">
-    <h2>Redo att skapa något unikt?</h2>
-    <p>Kontakta mig så diskuterar vi er vision och skapar något speciellt tillsammans.</p>
-    <a href="/kontakt/" class="cta-btn">Kontakta mig</a>
 </section>
 
 <script>
@@ -163,7 +225,109 @@
             }
         });
     });
+
+    // Price calculator
+    (() => {
+        const radios = document.querySelectorAll('input[name="paket"]');
+        const guests = document.getElementById('guests');
+        const sendBtn = document.getElementById('calc-send');
+        const kr = n => n.toLocaleString('sv-SE') + ' kr';
+        let guestsTouched = false;
+
+        function update() {
+            const p = document.querySelector('input[name="paket"]:checked').dataset;
+            const price = +p.price, included = +p.included, extra = +p.extra;
+
+            // Until the visitor types a number, show the number of guests included in the package
+            if (!guestsTouched) guests.value = included;
+            const n = Math.max(1, parseInt(guests.value) || 0);
+            const extraGuests = Math.max(0, n - included);
+            const total = price + extraGuests * extra;
+
+            document.getElementById('row-base-label').textContent = '(upp till ' + included + ' gäster)';
+            document.getElementById('row-base').textContent = kr(price);
+            document.getElementById('row-extra-label').textContent = '(' + extraGuests + ' × ' + extra + ' kr)';
+            document.getElementById('row-extra').textContent = kr(extraGuests * extra);
+            document.getElementById('total').textContent = kr(total);
+
+            // Prefilled message for the contact form
+            const message = 'Hej! Jag är intresserad av paketet ' + p.name + '.\n' +
+                'Antal gäster: ' + n + '\n' +
+                'Prisexempel: ' + kr(total) + '\n\n' +
+                'Bröllopsdatum: \n' +
+                'Övriga önskemål: ';
+            sendBtn.href = '/kontakt/?meddelande=' + encodeURIComponent(message);
+        }
+
+        radios.forEach(r => r.addEventListener('change', update));
+
+        guests.addEventListener('input', () => { guestsTouched = true; update(); });
+        guests.addEventListener('blur', () => { guests.value = Math.max(1, parseInt(guests.value) || 1); update(); });
+
+        document.querySelectorAll('.calc-step').forEach(btn => {
+            btn.addEventListener('click', () => {
+                guestsTouched = true;
+                guests.value = Math.max(1, (parseInt(guests.value) || 0) + +btn.dataset.step);
+                update();
+            });
+        });
+
+        // Preselect package from the link, e.g. ?paket=syren
+        const wanted = new URLSearchParams(location.search).get('paket');
+        const start = [...radios].find(r => r.value === wanted) || radios[0];
+        start.checked = true;
+        update();
+    })();
 </script>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>Aliisa Pitkälä - kalligraf</h3>
+            <p>Professionell kalligrafi för alla tillfällen</p>
+            <div class="footer-social">
+                <a href="mailto:kalligrafialiisa@gmail.com" aria-label="E-post">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </a>
+                <a href="https://instagram.com/kalligrafialiisa" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <img src="/design_details/instagramlogo.svg" alt="Instagram">
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <h4>Tjänster</h4>
+            <ul>
+                <li><a href="/tjanster/kurser">Kurser</a></li>
+                <li><a href="/tjanster/brudpar">Brudpar</a></li>
+                <li><a href="/tjanster/foretag">Företag</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h4>Information</h4>
+            <ul>
+                <li><a href="/galleri">Galleri</a></li>
+                <li><a href="/kontakt">Kontakt</a></li>
+                <li><a href="/">Om mig</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h4>Kontakt</h4>
+            <p>kalligrafialiisa@gmail.com</p>
+            <p>@kalligrafialiisa</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 kalligrafialiisa</p>
+    </div>
+</footer>
 
 </body>
 </html>
