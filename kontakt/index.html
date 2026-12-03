@@ -123,12 +123,6 @@
 
 
 <script>
-    // Prefill message from the package calculator (?meddelande=...)
-    const prefill = new URLSearchParams(location.search).get('meddelande');
-    if (prefill) {
-        document.getElementById('message').value = prefill;
-    }
-
     // Handle form submission via fetch
     const form = document.getElementById('contact-form');
     const successMsg = document.getElementById('form-success');
@@ -229,4 +223,4 @@
 </script>
 
 </body>
-</html>
+</html>
